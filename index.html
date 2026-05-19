@@ -1,0 +1,328 @@
+
+<!DOCTYPE html> 
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanza 3 - Sotterranei scuola</title>
+    <link rel="icon" href="img/others/icon.png">
+    <link rel="stylesheet" href="css/room3_style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    
+    <div id="mainContainer">
+
+        <div id="hint_button"></div>
+
+        <div id="hint">
+            <h1>Contesto</h1>
+            <p>
+                La professoressa Gatti non è molto contenta del tuo ultimo voto... <br>
+                E ora ti ha chiuso nei sotterranei della scuola. Dovrai fare attenzione a ogni angolo, osservare tutto con cura 
+                e risolvere gli enigmi nascosti, se vuoi trovare la via d'uscita prima che lei torni a controllare!
+                <br><br>
+                Clicca il pulsante rosso in basso per iniziare!
+            </p>
+            <br>
+            <h2>Enigma I</h2>
+            <details>
+                <summary id="hint1-1">Indizio 1</summary>
+                <p>Guarda sulla scrivania: c'è una valigetta. Aprila per iniziare.</p>
+                <details>
+                    <summary id="hint1-2">Indizio 2</summary>
+                    <p>Per trovare il codice, osserva attentamente la planimetria appesa alla parete sinistra.</p>
+                    <details>
+                        <summary id="hint1-3">Indizio 3</summary>
+                        <p>La combinazione della cassaforte deriva dalla sequenza di bit sulla lavagna, dopo aver applicato il bit-stuffing.</p>
+                        <details>
+                            <summary id="hint1-4">Soluzione</summary>
+                            <p>Il codice sulla planimetria è <b>111111010111111</b>. Applicando il <b>bit-stuffing</b> otteniamo la combinazione finale:</p>
+                            <ul>
+                                <li>Bit-stuffing: ogni volta che ci sono 5 1 consecutivi, si inserisce uno 0 subito dopo per evitare sequenze troppo lunghe.</li>
+                                <li>Nella sequenza <b>111111010111111</b>, troviamo due sequenze di 5 1 consecutive:</li>
+                                <ul>
+                                    <li>La prima sequenza: 11111 -> dopo 5 1 si aggiunge 0 -> diventa 1111101</li>
+                                    <li>La seconda sequenza: 11111 -> dopo 5 1 si aggiunge 0 -> diventa 111101</li>
+                                </ul>
+                            </ul>
+                            <p>Quindi la combinazione finale della cassaforte diventa <b>11111010101111101</b>.</p>
+                        </details> 
+                    </details> 
+                </details> 
+            </details>
+        
+            <h2>Enigma II</h2>
+            <details>
+                <summary id="hint2-1">Indizio 1</summary>
+                <p>Sposta lo sguardo sulla parete di destra: clicca sulla lavagna di sughero.</p>
+                <details>
+                    <summary id="hint2-2">Indizio 2</summary>
+                    <p>I post-it sono collegati da fili. Ogni collegamento deve avere senso rispetto al contenuto: prova a interagire con i post-it.</p>
+                    <details>
+                        <summary id="hint2-3">Indizio 3</summary>
+                        <p>Simula una comunicazione tra due dispositivi usando il protocollo Stop & Wait. I fili mancanti o interrotti indicano pacchetti persi.</p>
+                        <details>
+                            <summary id="hint2-4">Soluzione</summary>
+                            <p>La combinazione corretta dei post-it è:</p>
+<pre>
+Packet0   Packet1   Packet1   Packet0   Packet0   Packet1   Packet0   (vuoto)
+   \        /\         \        /\         \        /\        /\        /
+    \      /  \         \      /  \         \      /  \      /  \      /
+     \    /    \         \    /    \         \    /    \    /    \    / 
+      \  /      \         \  /      \         \  /      \  /      \  /
+       \/        \         \/        \         \/        \/        \/
+      ACK0       --       ACK1      ACK0      ACK0      ACK1      ACK0
+</pre>
+                        </details> 
+                    </details> 
+                </details> 
+            </details>
+        
+            <h2>Enigma III</h2>
+            <details>
+                <summary id="hint3-1">Indizio 1</summary>
+                <p>L'enigma si trova nel computer davanti a te. Prova a interagire con lo schermo per aprire il terminale.</p>
+                <details>
+                    <summary id="hint3-2">Indizio 2</summary>
+                    <p>Nel terminale appariranno vari pacchetti. Il tuo compito è individuare quelli che contengono errori.</p>
+                    <details>
+                        <summary id="hint3-3">Indizio 3</summary>
+                        <p>Accanto a ogni pacchetto è indicato il bit di parità: osserva attentamente per capire se c'è qualcosa di strano.</p>
+                        <details>
+                            <summary id="hint3-4">Soluzione</summary>
+                            <p>Ogni pacchetto ha un numero di bit e un bit di parità (quello tra parentesi, 0 o 1).  
+                            Il bit di parità serve a rilevare errori:</p>
+                            <ul>
+                                <li>Conta quanti 1 ci sono nel pacchetto (escluso il bit di parità).</li>
+                                <li>Se si usa <b>parità pari</b>, il bit di parità deve rendere il totale di 1 pari.</li>
+                                <li>Se si usa <b>parità dispari</b>, il bit di parità deve rendere il totale di 1 dispari.</li>
+                            </ul>
+                            <p>Se il bit di parità non corrisponde alla regola, il pacchetto contiene un errore.  
+                            Ad esempio, per <b>Packet(11010011 - 1)</b> con parità pari: conta i 1 -> 5 (dispari), quindi il bit di parità 1 rende il totale pari -> pacchetto corretto. Se fosse stato 0, il pacchetto sarebbe errato.</p>
+
+                            <p>
+                                Fatto ciò: usa il tastierino per inserire il PIN, seguendo l'ordine dei colori dei post-it.
+                            </p>
+
+
+                        </details> 
+                    </details> 
+                </details> 
+            </details>
+            <br>
+            <h1>Impostazioni</h1>
+            <p>
+                <div id="reset_room3">Ricomincia stanza</div>
+                <br>
+                <div id="full_reset">Ricomincia dall'inizio</div>
+                <br>
+                <div id="sound_btn">Suoni: Attivi</div>
+            </p>
+
+        </div>
+
+        <div id="timer" class="timer_style">-----</div>
+
+        <div id="screen_button"></div>
+        <div id="briefcase_button"></div>
+        <div id="floor_plan_button"></div>
+        <div id="keypad_button"></div>
+        <div id="cork_board_button"></div>
+
+        <div id="back_button"></div>
+
+        <div id="briefcase_n1_button"></div>
+        <div id="briefcase_n2_button"></div>
+        <div id="briefcase_n3_button"></div>
+        <div id="briefcase_n4_button"></div>
+        <div id="briefcase_n5_button"></div>
+        <div id="briefcase_n6_button"></div>
+        <div id="briefcase_n7_button"></div>
+        <div id="briefcase_n8_button"></div>
+        <div id="briefcase_n9_button"></div>
+        <div id="briefcase_n10_button"></div>
+        <div id="briefcase_n11_button"></div>
+        <div id="briefcase_n12_button"></div>
+        <div id="briefcase_n13_button"></div>
+        <div id="briefcase_n14_button"></div>
+        <div id="briefcase_n15_button"></div>
+        <div id="briefcase_n16_button"></div>
+        <div id="briefcase_n17_button"></div>
+
+        <div id="flying_post-it"></div>
+        <div id="dropped_post-it"></div>
+        
+
+        <select class="cork_board_menu" id="cork_board_menu_n1">
+            <option value="false"> </option>
+            <option value="false">Packet1</option>
+            <option value="false">ACK0</option>
+            <option value="true">Packet0</option>
+            <option value="false">ACK1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n2">
+            <option value="false"> </option>
+            <option value="false">Packet0</option>
+            <option value="true">Packet1</option>
+            <option value="false">ACK1</option>
+            <option value="false">ACK0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n3">
+            <option value="false"> </option>
+            <option value="false">ACK1</option>
+            <option value="true">Packet1</option>
+            <option value="false">ACK0</option>
+            <option value="false">Packet0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n4">
+            <option value="false"> </option>
+            <option value="false">ACK0</option>
+            <option value="true">Packet0</option>
+            <option value="false">Packet1</option>
+            <option value="false">ACK1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n5">
+            <option value="false"> </option>
+            <option value="false">ACK1</option>
+            <option value="true">Packet0</option>
+            <option value="false">ACK0</option>
+            <option value="false">Packet1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n6">
+            <option value="false"> </option>
+            <option value="false">Packet0</option>
+            <option value="true">Packet1</option>
+            <option value="false">ACK0</option>
+            <option value="false">ACK1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n7">
+            <option value="false"> </option>
+            <option value="false">ACK1</option>
+            <option value="true">Packet0</option>
+            <option value="false">Packet1</option>
+            <option value="false">ACK0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n8">
+            <option value="true"> </option>
+            <option value="false">Packet1</option>
+            <option value="false">ACK0</option>
+            <option value="false">ACK1</option>
+            <option value="false">Packet0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n9">
+            <option value="false"> </option>
+            <option value="false">Packet0</option>
+            <option value="true">ACK0</option>
+            <option value="false">ACK1</option>
+            <option value="false">Packet1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n10">
+            <option value="false"> </option>
+            <option value="false">Packet1</option>
+            <option value="true">ACK1</option>
+            <option value="false">ACK0</option>
+            <option value="false">Packet0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n11">
+            <option value="false"> </option>
+            <option value="false">Packet0</option>
+            <option value="true">ACK0</option>
+            <option value="false">Packet1</option>
+            <option value="false">ACK1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n12">
+            <option value="false"> </option>
+            <option value="false">ACK1</option>
+            <option value="true">ACK0</option>
+            <option value="false">Packet0</option>
+            <option value="false">Packet1</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n13">
+            <option value="false"> </option>
+            <option value="false">Packet1</option>
+            <option value="true">ACK1</option>
+            <option value="false">ACK0</option>
+            <option value="false">Packet0</option>
+        </select>
+        
+        <select class="cork_board_menu" id="cork_board_menu_n14">
+            <option value="false"> </option>
+            <option value="false">Packet0</option>
+            <option value="true">ACK0</option>
+            <option value="false">ACK1</option>
+            <option value="false">Packet1</option>
+        </select>
+
+
+        <div id="terminal"></div>
+
+        <div id="terminal_btn_n1" class="terminal_btn" data-value="true">Packet(10110001 - 0)</div>
+        <div id="terminal_btn_n2" class="terminal_btn" data-value="false">Packet(01001010 - 0)</div>  
+        <div id="terminal_btn_n3" class="terminal_btn" data-value="false">Packet(11010110 - 0)</div>  
+        <div id="terminal_btn_n4" class="terminal_btn" data-value="false">Packet(00101011 - 1)</div>  
+        <div id="terminal_btn_n5" class="terminal_btn" data-value="true">Packet(11100110 - 1)</div>
+        <div id="terminal_btn_n6" class="terminal_btn" data-value="false">Packet(10011101  - 0)</div> 
+        <div id="terminal_btn_n7" class="terminal_btn" data-value="false">Packet(00011011  - 1)</div> 
+        <div id="terminal_btn_n8" class="terminal_btn" data-value="true">Packet(01101001 - 0)</div>
+        <div id="terminal_btn_n9" class="terminal_btn" data-value="false">Packet(10101100 - 1)</div> 
+        <div id="terminal_btn_n10" class="terminal_btn" data-value="true">Packet(11010011 - 1)</div> 
+
+        <div id="photo_post-it"></div>
+
+
+        <div id="keypad_screen"></div>
+
+        <div id="keypad_btn_n0" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n1" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n2" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n3" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n4" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n5" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n6" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n7" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n8" class="keypad_btn_n"></div>
+        <div id="keypad_btn_n9" class="keypad_btn_n"></div>
+
+        <div id="keypad_btn_confirm"  class="keypad_btn_n"></div>
+        <div id="keypad_btn_canc"  class="keypad_btn_n"></div>
+
+
+        
+
+    </div>
+    <div id="end_room3">
+        <h2>Sei riuscito a scappare!</h2>
+        <p>Finalmente sei uscito dai sotterranei del Pascal. La professoressa Gatti non ti ha trovato... almeno per ora! Complimenti per aver risolto tutti gli enigmi.
+            <br><br>
+            <div id="hint_used_end_text"></div>
+            <br><br>
+            Clicca per proseguire...
+        </p>
+    </div>
+
+    <div id="showHint" style="display: none;"></div> <!-- Elemento non utilizzato -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="js/script.js"></script>
+    
+    
+</body>
+</html>
+

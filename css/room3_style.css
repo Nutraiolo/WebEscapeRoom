@@ -1,0 +1,461 @@
+body{
+    background: black;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    font-family: "Datatype", monospace;
+}
+
+#mainContainer{ 
+    position: relative;
+    max-width: 100%;
+    max-height: 100vh;
+    aspect-ratio: 153 / 90; 
+    background-image: url("../img/bg/img_bg.png");
+    background-size: cover;
+    background-position: center;
+    margin: auto;
+}
+
+
+#screen_button{
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    width: 12%;
+    height: 13.5%;
+    background-image: url("../img/hover/img_screen_hover.png");
+    background-size: cover;
+    background-position: center;
+    top: 30.5%;
+    left: 32.4%;  
+    transition: opacity 0.1s;
+}
+
+
+#screen_button:hover{
+    opacity: 1;
+}
+
+
+#briefcase_button{
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    width: 18%;
+    height: 15%;
+    background-image: url("../img/hover/img_briefcase_hover.png");
+    background-size: cover;
+    background-position: center;
+    top: 46.2%;
+    left: 0.3%;  
+    transition: opacity 0.1s;
+}
+
+
+#briefcase_button:hover{
+    opacity: 1;
+}
+
+#floor_plan_button{
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    width: 14.5%;
+    height: 32%;
+    background-image: url("../img/hover/img_floor_plan_hover.png");
+    background-size: cover;
+    background-position: center;
+    top: 5%;
+    left: 0.8%;  
+    transition: opacity 0.1s;  
+}
+
+#floor_plan_button:hover{
+    opacity: 1;
+}
+
+#keypad_button{
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    width: 4%;
+    height: 10%;
+    background-image: url("../img/hover/img_keypad_hover.png");
+    background-size: cover;
+    background-position: center;
+    top: 30.4%;
+    left: 53%;  
+    transition: opacity 0.1s;  
+}
+
+#keypad_button:hover{
+    opacity: 1;
+}
+
+
+#cork_board_button{
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    width: 17.4%;
+    height: 46.9%;
+    background-image: url("../img/hover/img_cork_board_hover.png");
+    background-size: cover;
+    background-position: center;
+    top: 8%;
+    left: 82.5%;  
+    transition: opacity 0.1s;  
+}
+
+#cork_board_button:hover{
+    opacity: 1;
+}
+
+#back_button{
+    display: none;
+    pointer-events: auto;
+    position: absolute;
+    width: 5%;
+    height: 7%;
+    background-image: url("../img/others/arrow.png");
+    background-size: cover;
+    background-position: center;
+    top: 2%;
+    left: 1.4%;  
+    transition: opacity 0.1s;  
+}
+
+#back_button:hover{
+    transform: scale(1.25);
+}
+
+
+.briefcase_1{
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/img_uno.png");
+    background-size: cover;
+    background-position: center;    
+    height: 2.2%;
+    width: 1%;
+}
+
+.briefcase_0{
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/img_zero.png");
+    background-size: cover;
+    background-position: center; 
+    height: 2.2%;
+    width: 1%;
+
+}
+
+#briefcase_n1_button { top: 55.1%; left: 39.34%; }
+#briefcase_n2_button { top: 55.1%; left: 40.835%; }
+#briefcase_n3_button { top: 55.1%; left: 42.32%; }
+#briefcase_n4_button { top: 55.1%; left: 43.84%; }
+#briefcase_n5_button { top: 55.1%; left: 45.33%; }
+#briefcase_n6_button { top: 55.1%; left: 46.818%; }
+#briefcase_n7_button { top: 55.1%; left: 48.33%; }
+#briefcase_n8_button { top: 55.1%; left: 49.828%; }
+#briefcase_n9_button { top: 55.1%; left: 51.327%; }
+#briefcase_n10_button { top: 55.1%; left: 52.825%; }
+#briefcase_n11_button { top: 55.1%; left: 54.323%; }
+#briefcase_n12_button { top: 55.1%; left: 55.822%; }
+#briefcase_n13_button { top: 55.1%; left: 57.32%; }
+#briefcase_n14_button { top: 55.1%; left: 58.818%; }
+#briefcase_n15_button { top: 55.1%; left: 60.317%; }
+#briefcase_n16_button { top: 55.1%; left: 61.815%; }
+#briefcase_n17_button { top: 55.1%; left: 63.313%; }
+
+.cork_board_menu{
+    display: none;
+    font-family: "Shadows Into Light", cursive;
+    position: absolute;
+    background-color: rgba(0, 0, 0,0);
+    color: rgb(32, 32, 32);
+    border: 0;
+    padding: 0;
+    width: 5%;
+    font-size: 1.2vw;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+}
+
+
+.cork_board_menu:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+#cork_board_menu_n1{ top: 16%; left: 14%; }
+#cork_board_menu_n2{ top: 15.5%; left: 24.1%; }
+#cork_board_menu_n3{ top: 16%; left: 34.3%; }
+#cork_board_menu_n4{ top: 16.4%; left: 43.65%; }
+#cork_board_menu_n5{ top: 15.5%; left: 53.7%; }
+#cork_board_menu_n6{ top: 16.7%; left: 63.21%; }
+#cork_board_menu_n7{ top: 16%; left: 72.8%; }
+#cork_board_menu_n8{ top: 15.5%; left: 81.5%; }
+
+#cork_board_menu_n9{ top: 76%; left: 18.3%; }
+#cork_board_menu_n10{ top: 75.5%; left: 38.7%; }
+#cork_board_menu_n11{ top: 76%; left: 48.1%; }
+#cork_board_menu_n12{ top: 76.4%; left: 58.1%; }
+#cork_board_menu_n13{ top: 75.5%; left: 67.5%; }
+#cork_board_menu_n14{ top: 76.7%; left: 77.1%; }
+
+#flying_post-it {
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/post-it.png");
+    background-size: cover;
+    background-position: center; 
+    height: 8%;
+    width: 8%;
+    top: -20%;
+    left: 50%;
+    display: none;
+}
+
+
+#dropped_post-it {
+    display: none;
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/post-it_dropped.png");
+    background-size: cover;
+    background-position: center; 
+    height: 8%;
+    width: 8%;
+    top: 80%;
+    left: 82%;
+}
+
+#dropped_post-it:hover {
+    height: 10%;
+    width: 10%;
+    top: 78%;
+    left: 80%;
+}
+
+#terminal{
+    display: none;
+    background-image: url("../img/others/img_terminal.png");
+    pointer-events: auto;
+    position: absolute;
+    background-size: cover;
+    background-position: center; 
+    height: 50%;
+    width: 46%;
+    top: 10%;
+    left: 27%; 
+}
+
+
+#terminal_btn_n1{ top: 23%; left: 29%; }
+#terminal_btn_n2{ top: 26%; left: 29%; }
+#terminal_btn_n3{ top: 29%; left: 29%; }
+#terminal_btn_n4{ top: 32%; left: 29%; }
+#terminal_btn_n5{ top: 35%; left: 29%; }
+#terminal_btn_n6{ top: 38%; left: 29%; }
+#terminal_btn_n7{ top: 41%; left: 29%; }
+#terminal_btn_n8{ top: 44%; left: 29%; }
+#terminal_btn_n9{ top: 47%; left: 29%; }
+#terminal_btn_n10{ top: 50%; left: 29%; }
+
+.terminal_btn{
+    display: none;
+    position: absolute;
+    color: white;
+    font-size: 0.9vw;
+    user-select: none;        
+    -webkit-user-select: none;   
+    -moz-user-select: none;      
+    -ms-user-select: none;
+}
+
+#photo_post-it {
+    display: none;
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/photo_post-it.png");
+    background-size: cover;
+    background-position: center; 
+    height: 16%;
+    width: 10%;
+    top: 30%;
+    left: 57%;
+}
+
+#keypad_screen{
+    display: none;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    width: 18.5%;
+    height: 7%;
+    position: absolute;
+    top: 21%;
+    left: 24.5%;
+    font-size: 2.8vw;
+}
+
+.keypad_btn_n{
+    display: none;
+    position: absolute;
+    width: 5.1%;
+    height: 7%;
+}
+
+#keypad_btn_n0{ top: 54.6%; left: 31.2%;}
+#keypad_btn_n1{ top: 29.4%; left: 24.7%;}
+#keypad_btn_n2{ top: 29.4%; left: 31.2%;}
+#keypad_btn_n3{ top: 29.4%; left: 37.7%;}
+#keypad_btn_n4{ top: 37.7%; left: 24.7%;}
+#keypad_btn_n5{ top: 37.7%; left: 31.2%;}
+#keypad_btn_n6{ top: 37.7%; left: 37.7%;}
+#keypad_btn_n7{ top: 46.0%; left: 24.7%;}
+#keypad_btn_n8{ top: 46.0%; left: 31.2%;}
+#keypad_btn_n9{ top: 46.0%; left: 37.7%;}
+
+
+#keypad_btn_confirm{top: 63.1%; left: 37.7%;}
+#keypad_btn_canc{ top: 54.6%; left: 24.7%;}
+
+
+#hint_button{
+    opacity: 0.4;
+    pointer-events: auto;
+    position: absolute;
+    background-image: url("../img/others/img_hint.png");
+    background-size: cover;
+    background-position: center; 
+    height: 10%;
+    width: 6%;
+    top: 85%;
+    left: 2%;
+}
+
+#hint_button:hover{
+    opacity: 1;
+}
+
+#hint{
+    display: none; 
+    position: relative;
+    left: 20%;
+    top: 2%;
+    border: 5px solid rgb(171, 142, 126);
+    border-radius: 10px;
+    background-color: rgba(255, 216, 148, 0.934);
+    width: 60%;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 50px;
+    height: calc(90% - 50px); 
+    max-height: 90%;
+    overflow: auto;
+    z-index: 9999;
+}
+
+summary {
+  list-style: none;
+  font-style: oblique;
+}
+summary::-webkit-details-marker {
+  display: none; 
+}
+
+summary:hover{
+    cursor: pointer;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.258);
+}
+
+details{
+    margin-left: 20px;
+}
+
+details p{
+    margin-left: 20px;
+}
+
+pre{
+    font-size: 16px;
+    padding-left: 50px;
+}
+
+p{
+    margin-left: 20px;
+}
+
+.timer_style{
+    position: absolute;
+    top: 94%;
+    left: 92.5%;
+    z-index: 9999;
+    font-size: 1.1vw;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    background-color: rgba(255, 235, 14, 0.337);
+    padding: 6px;
+    border: rgba(255, 255, 255, 0.407) solid 1px;
+    border-radius: 10px;
+    width: 5%;
+    text-align: center;
+}
+
+#end_room3{
+    display: none;
+    position: absolute;
+    left: 20%;
+    top: 2%;
+    border: 5px solid rgb(171, 142, 126);
+    border-radius: 10px;
+    background-color: rgb(255, 216, 148);
+    width: 60%;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 50px;
+    height: calc(90% - 50px); 
+    max-height: 90%;
+    overflow: auto;
+    z-index: 9999;
+}
+
+#reset_room3{
+    margin-left: 20px; 
+    font-style: oblique;
+    cursor: url("../img/others/img_danger.png") 16 16, auto;
+}
+
+#reset_room3:hover{
+    background-color: rgba(255, 255, 255, 0.258);
+}
+
+#sound_btn{
+    margin-left: 20px; 
+    font-style: oblique;
+}
+
+#sound_btn:hover{
+    background-color: rgba(255, 255, 255, 0.258);
+}
+
+
+
+#full_reset{
+    margin-left: 20px; 
+    font-style: oblique;
+    cursor: url("../img/others/img_danger.png") 16 16, auto;
+}
+
+#full_reset:hover{
+    background-color: rgba(255, 255, 255, 0.258);
+}
